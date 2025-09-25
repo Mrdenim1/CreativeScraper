@@ -87,7 +87,7 @@ export class TradingEngine {
 
       const totalCost = parseFloat(order.amount) * executionPrice * (order.leverage || 1);
       const requiredMargin = order.leverage ? totalCost / order.leverage : totalCost;
-      const available = parseFloat(quotePortfolio.availableAmount);
+      const available = parseFloat(quotePortfolio.availableAmount || '0');
 
       if (available < requiredMargin) {
         return { valid: false, message: `Insufficient ${quoteAsset} balance` };
@@ -99,7 +99,7 @@ export class TradingEngine {
         return { valid: false, message: `No ${baseAsset} portfolio found` };
       }
 
-      const available = parseFloat(basePortfolio.availableAmount);
+      const available = parseFloat(basePortfolio.availableAmount || '0');
       const required = parseFloat(order.amount);
 
       if (available < required) {
@@ -150,9 +150,9 @@ export class TradingEngine {
         lockedAmount: Math.max(0, lockedChange).toString(),
       });
     } else {
-      const newTotal = Math.max(0, parseFloat(portfolio.totalAmount) + amountChange);
-      const newAvailable = Math.max(0, parseFloat(portfolio.availableAmount) + amountChange - lockedChange);
-      const newLocked = Math.max(0, parseFloat(portfolio.lockedAmount) + lockedChange);
+      const newTotal = Math.max(0, parseFloat(portfolio.totalAmount || '0') + amountChange);
+      const newAvailable = Math.max(0, parseFloat(portfolio.availableAmount || '0') + amountChange - lockedChange);
+      const newLocked = Math.max(0, parseFloat(portfolio.lockedAmount || '0') + lockedChange);
 
       await storage.updatePortfolio(portfolio.id, {
         totalAmount: newTotal.toString(),
@@ -238,7 +238,7 @@ export class TradingEngine {
       if (position.status === 'OPEN') {
         const marketData = await storage.getLatestMarketData(position.symbol);
         if (marketData) {
-          const currentPrice = parseFloat(marketData.price);
+          const currentPrice = parseFloat(marketData.price || '0');
           const unrealizedPnl = await this.calculateUnrealizedPnL(position, currentPrice);
           
           await storage.updatePosition(position.id, {
@@ -258,8 +258,8 @@ export class TradingEngine {
   }
 
   public calculateLiquidationPrice(position: Position, margin: number): number {
-    const entryPrice = parseFloat(position.entryPrice);
-    const size = parseFloat(position.size);
+    const entryPrice = parseFloat(position.entryPrice || '0');
+    const size = parseFloat(position.size || '0');
     const leverage = position.leverage;
 
     if (position.side === 'LONG') {
