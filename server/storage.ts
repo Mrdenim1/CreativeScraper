@@ -128,6 +128,10 @@ export class MemStorage implements IStorage {
     const portfolio: Portfolio = {
       ...insertPortfolio,
       id,
+      userId: insertPortfolio.userId || null,
+      totalAmount: insertPortfolio.totalAmount || null,
+      availableAmount: insertPortfolio.availableAmount || null,
+      lockedAmount: insertPortfolio.lockedAmount || null,
       updatedAt: new Date(),
     };
     this.portfolios.set(id, portfolio);
@@ -165,8 +169,12 @@ export class MemStorage implements IStorage {
     const order: Order = {
       ...insertOrder,
       id,
+      userId: insertOrder.userId || null,
+      price: insertOrder.price || null,
+      stopPrice: insertOrder.stopPrice || null,
       status: "PENDING",
       filledAmount: "0.00000000",
+      avgPrice: null,
       fee: "0.00000000",
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -212,6 +220,9 @@ export class MemStorage implements IStorage {
     const trade: Trade = {
       ...insertTrade,
       id,
+      orderId: insertTrade.orderId || null,
+      userId: insertTrade.userId || null,
+      fee: insertTrade.fee || null,
       executedAt: new Date(),
     };
     this.trades.set(id, trade);
@@ -234,6 +245,7 @@ export class MemStorage implements IStorage {
     const position: Position = {
       ...insertPosition,
       id,
+      userId: insertPosition.userId || null,
       unrealizedPnl: "0.00000000",
       realizedPnl: "0.00000000",
       status: "OPEN",
@@ -265,8 +277,12 @@ export class MemStorage implements IStorage {
     const alert: Alert = {
       ...insertAlert,
       id,
+      userId: insertAlert.userId || null,
+      message: insertAlert.message || null,
+      currentValue: null,
       isActive: true,
       isTriggered: false,
+      triggeredAt: null,
       createdAt: new Date(),
     };
     this.alerts.set(id, alert);
