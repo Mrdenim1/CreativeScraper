@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(215, 25%, 5%);
+  --foreground: hsl(215, 20%, 85%);
+  --card: hsl(215, 25%, 10%);
+  --card-foreground: hsl(215, 20%, 85%);
+  --popover: hsl(215, 25%, 8%);
+  --popover-foreground: hsl(215, 20%, 85%);
+  --primary: hsl(45, 85%, 50%);
+  --primary-foreground: hsl(215, 25%, 5%);
+  --secondary: hsl(215, 20%, 18%);
+  --secondary-foreground: hsl(215, 20%, 85%);
+  --muted: hsl(215, 20%, 15%);
+  --muted-foreground: hsl(215, 20%, 55%);
+  --accent: hsl(149, 60%, 45%);
+  --accent-foreground: hsl(215, 25%, 5%);
+  --destructive: hsl(350, 85%, 60%);
+  --destructive-foreground: hsl(215, 25%, 95%);
+  --border: hsl(215, 20%, 18%);
+  --input: hsl(215, 20%, 15%);
+  --ring: hsl(45, 85%, 50%);
+  --chart-1: hsl(149, 60%, 45%);
+  --chart-2: hsl(350, 85%, 60%);
+  --chart-3: hsl(45, 85%, 50%);
+  --chart-4: hsl(200, 85%, 60%);
+  --chart-5: hsl(280, 65%, 60%);
+  --sidebar: hsl(215, 25%, 10%);
+  --sidebar-foreground: hsl(215, 20%, 85%);
+  --sidebar-primary: hsl(45, 85%, 50%);
+  --sidebar-primary-foreground: hsl(215, 25%, 5%);
+  --sidebar-accent: hsl(149, 60%, 45%);
+  --sidebar-accent-foreground: hsl(215, 25%, 5%);
+  --sidebar-border: hsl(215, 20%, 18%);
+  --sidebar-ring: hsl(45, 85%, 50%);
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 8px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00), 0px 1px 2px -1px hsl(45, 85%, 50%, 0.00);
+  --shadow: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00), 0px 1px 2px -1px hsl(45, 85%, 50%, 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00), 0px 2px 4px -1px hsl(45, 85%, 50%, 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00), 0px 4px 6px -1px hsl(45, 85%, 50%, 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00), 0px 8px 10px -1px hsl(45, 85%, 50%, 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(45, 85%, 50%, 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  
+  /* Binance-inspired colors */
+  --binance-yellow: hsl(45, 85%, 50%);
+  --binance-green: hsl(149, 60%, 45%);
+  --binance-red: hsl(350, 85%, 60%);
+  --binance-dark: hsl(215, 25%, 5%);
+  --binance-gray: hsl(215, 25%, 10%);
+  --binance-lightgray: hsl(215, 20%, 18%);
+  --binance-text: hsl(215, 20%, 55%);
+  --binance-textlight: hsl(215, 20%, 85%);
+}
+
+.dark {
+  --background: hsl(215, 25%, 5%);
+  --foreground: hsl(215, 20%, 85%);
+  --card: hsl(215, 25%, 10%);
+  --card-foreground: hsl(215, 20%, 85%);
+  --popover: hsl(215, 25%, 8%);
+  --popover-foreground: hsl(215, 20%, 85%);
+  --primary: hsl(45, 85%, 50%);
+  --primary-foreground: hsl(215, 25%, 5%);
+  --secondary: hsl(215, 20%, 18%);
+  --secondary-foreground: hsl(215, 20%, 85%);
+  --muted: hsl(215, 20%, 15%);
+  --muted-foreground: hsl(215, 20%, 55%);
+  --accent: hsl(149, 60%, 45%);
+  --accent-foreground: hsl(215, 25%, 5%);
+  --destructive: hsl(350, 85%, 60%);
+  --destructive-foreground: hsl(215, 25%, 95%);
+  --border: hsl(215, 20%, 18%);
+  --input: hsl(215, 20%, 15%);
+  --ring: hsl(45, 85%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer components {
+  .binance-yellow {
+    color: var(--binance-yellow);
+  }
+  
+  .binance-green {
+    color: var(--binance-green);
+  }
+  
+  .binance-red {
+    color: var(--binance-red);
+  }
+  
+  .bg-binance-yellow {
+    background-color: var(--binance-yellow);
+  }
+  
+  .bg-binance-green {
+    background-color: var(--binance-green);
+  }
+  
+  .bg-binance-red {
+    background-color: var(--binance-red);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chart-container {
+    background: linear-gradient(135deg, var(--background) 0%, var(--card) 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
