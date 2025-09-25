@@ -83,6 +83,7 @@ export function TradingPanel() {
       
       // Refresh related queries
       queryClient.invalidateQueries({ queryKey: ['/api/orders'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/orders', { status: 'open' }] });
       queryClient.invalidateQueries({ queryKey: ['/api/portfolio'] });
     },
     onError: (error: any) => {
